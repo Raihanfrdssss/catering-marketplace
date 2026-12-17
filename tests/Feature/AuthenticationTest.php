@@ -19,6 +19,9 @@ class AuthenticationTest extends TestCase
             ])->assertRedirect("/$role/dashboard");
             $this->assertAuthenticated();
             $this->assertDatabaseHas('users', ['email' => "$role@example.test", 'role' => $role]);
+            if ($role === 'customer') {
+                $this->assertDatabaseHas('customer_profiles', ['user_id' => auth()->id(), 'account_type' => 'individual']);
+            }
             auth()->logout();
         }
     }

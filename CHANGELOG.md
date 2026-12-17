@@ -2,5 +2,6 @@
 
 ## Belum dirilis
 
+- Menambahkan profil dasar pelanggan individu dan perubahan kata sandi dengan verifikasi kata sandi lama.
 - Menambahkan pemulihan kata sandi berbasis token dengan respons generik dan pembatasan percobaan.
 - Memulai autentikasi pelanggan dan merchant dengan pembatasan akses halaman berdasarkan peran. Modul foundation masih dalam pengerjaan; lihat DEVELOPMENT_LOG.md.

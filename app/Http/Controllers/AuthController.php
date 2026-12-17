@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -24,7 +25,14 @@ class AuthController extends Controller
 
     public function register(RegisterRequest $request): RedirectResponse
     {
-        $user = User::create($request->validated());
+        $user = DB::transaction(function () use ($request): User {
+            $user = User::create($request->validated());
+            if ($user->role === 'customer') {
+                $user->customerProfile()->create();
+            }
+
+            return $user;
+        });
         Auth::login($user);
         $request->session()->regenerate();
 

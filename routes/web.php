@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,11 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::middleware(['auth', 'role:customer'])->prefix('customer')->group(function (): void {
+    Route::get('/profile', [CustomerProfileController::class, 'edit'])->name('customer.profile');
+    Route::patch('/profile', [CustomerProfileController::class, 'update'])->name('customer.profile.update');
+    Route::put('/password', [CustomerProfileController::class, 'password'])->name('customer.password.update');
+});
 foreach (['customer', 'merchant', 'admin'] as $role) {
     Route::get("/$role/dashboard", fn () => view('dashboard', ['role' => $role]))
         ->middleware(['auth', 'role:'.$role])->name($role.'.dashboard');
