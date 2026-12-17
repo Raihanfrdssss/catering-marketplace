@@ -7,6 +7,7 @@ use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CustomerAddressController;
 use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\MerchantProfileController;
+use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +48,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function (): v
     Route::post('/business-verifications/{application}/reject', [BusinessVerificationController::class, 'reject'])->name('admin.business.reject');
 });
 Route::middleware(['auth', 'role:merchant'])->prefix('merchant')->group(function (): void {
+    Route::get('/packages', [PackageController::class, 'index'])->name('merchant.packages.index');
+    Route::post('/packages', [PackageController::class, 'store'])->name('merchant.packages.store');
+    Route::get('/packages/{package}/edit', [PackageController::class, 'edit'])->name('merchant.packages.edit');
+    Route::patch('/packages/{package}', [PackageController::class, 'update'])->name('merchant.packages.update');
+    Route::post('/packages/{package}/archive', [PackageController::class, 'archive'])->name('merchant.packages.archive');
     Route::get('/profile', [MerchantProfileController::class, 'edit'])->name('merchant.profile');
     Route::patch('/profile', [MerchantProfileController::class, 'update'])->name('merchant.profile.update');
     Route::put('/password', [MerchantProfileController::class, 'password'])->name('merchant.password.update');

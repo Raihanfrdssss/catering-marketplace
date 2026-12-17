@@ -1,5 +1,11 @@
 # Catatan pengembangan
 
+## Katalog merchant — paket
+
+- FR-CAT-001 sebagian: merchant dapat membuat, mengubah, menonaktifkan, dan mengarsipkan paket sendiri dengan harga integer IDR positif.
+- FR-CAT-004 sebagian: perubahan paket dicatat atomik di activity_logs; paket diarsipkan tetap tersimpan dan tidak dapat diubah.
+- Paket belum mempunyai kombinasi menu/foto/kategori. Penolakan penawaran arsip dalam transaksi dan snapshot historis belum dapat diuji sampai modul transaksi tersedia.
+
 ## 17 Desember 2026 — Foundation & Access (sedang berjalan)
 
 - Awal FR-AUTH-001, FR-AUTH-003 dan FR-AUTH-004: registrasi pelanggan/merchant, login, logout, dan pembatasan halaman ringkasan per peran. Pendaftaran admin publik ditolak.

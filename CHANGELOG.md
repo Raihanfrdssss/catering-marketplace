@@ -2,6 +2,7 @@
 
 ## Belum dirilis
 
+- Menambahkan pengelolaan paket katering merchant, pengarsipan tanpa penghapusan, dan riwayat perubahan katalog.
 - Menambahkan perubahan kata sandi merchant dengan pemeriksaan kata sandi saat ini.
 - Menambahkan tata letak dan navigasi portal berdasarkan peran untuk halaman yang telah tersedia.
 - Menambahkan unggahan dokumen opsional untuk verifikasi bisnis di penyimpanan privat, dengan pemeriksaan jenis, ukuran, dan hak akses.
