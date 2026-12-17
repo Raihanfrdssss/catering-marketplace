@@ -56,3 +56,9 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Status implementasi Kami Catering
+
+Proyek masih dalam tahap awal Foundation & Access. Registrasi pelanggan/merchant, login, logout, dan pembatasan dashboard berdasarkan peran telah mulai diimplementasikan. Profil, reset kata sandi, katalog, pesanan, langganan, dan keuangan belum tersedia. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) untuk status dan keterbatasan.
+
+Pengujian otomatis menggunakan SQLite dalam memori melalui `php artisan test`, terpisah dari database lokal yang dikonfigurasi di `.env`. Setelah memastikan database target benar, jalankan `php artisan migrate` untuk menerapkan migrasi; jangan gunakan `migrate:fresh` pada database yang berisi data yang ingin dipertahankan.
+
