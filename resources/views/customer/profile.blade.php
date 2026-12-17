@@ -3,6 +3,7 @@
 @section('content')
 <p><a href="{{ route('customer.dashboard') }}">Kembali ke ringkasan</a></p>
 <h1>Profil pelanggan</h1>
+<p><a href="{{ route('customer.addresses.index') }}">Kelola alamat pengiriman</a></p>
 <p>Jenis akun: {{ $user->customerProfile?->account_type === 'business' ? 'Bisnis' : 'Individu' }}</p>
 @if (session('status'))<p role="status">{{ session('status') }}</p>@endif
 @if ($errors->any())<div class="error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
