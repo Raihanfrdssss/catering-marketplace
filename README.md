@@ -1,64 +1,35 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kami Catering
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Kami Catering adalah aplikasi marketplace katering berbasis Laravel yang sedang dikembangkan untuk mempertemukan pelanggan dan merchant. Ruang lingkupnya mencakup pemesanan satu kali dan kontrak katering berlangganan; pembayaran dan pengiriman pihak ketiga direncanakan sebagai simulasi untuk demonstrasi.
 
-## About Laravel
+## Status pengembangan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Aplikasi **belum siap digunakan sebagai marketplace**. Tahap Foundation & Access sedang berjalan. Saat ini tersedia registrasi pelanggan dan merchant, login, logout, reset kata sandi, serta pembatasan halaman ringkasan berdasarkan peran. Dashboard masih sederhana dan belum menampilkan data operasional.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Profil dan alamat, verifikasi, katalog dan pencarian, pesanan, langganan, invoice, pembayaran, pengiriman, komplain, serta fungsi administrasi belum selesai. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) dan [CHANGELOG.md](CHANGELOG.md) untuk rincian kemajuan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi dan prasyarat
 
-## Learning Laravel
+- PHP 8.3 atau lebih baru yang kompatibel dengan dependensi di `composer.lock`, dengan ekstensi PDO MySQL dan SQLite.
+- Composer 2, MySQL lokal (misalnya melalui Laragon), serta Node.js dan npm untuk aset Vite.
+- Laravel 13, Blade, Eloquent dan PHPUnit sesuai versi yang terkunci dalam proyek.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Menjalankan secara lokal
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Instal dependensi: `composer install` dan `npm install`.
+2. Jika belum ada, salin `.env.example` menjadi `.env`, lalu jalankan `php artisan key:generate`. Jangan mengganti `APP_KEY` pada instalasi yang sudah memiliki data terenkripsi.
+3. Buat database MySQL kosong secara terpisah, lalu isi `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` sesuai lingkungan lokal. Jangan membagikan `.env`.
+4. Pastikan nama database tujuan benar, lalu jalankan `php artisan migrate`. Perintah `migrate:fresh` menghapus tabel dan tidak boleh digunakan pada database berisi data yang ingin dipertahankan.
+5. Jalankan `npm run build` dan `php artisan serve`, lalu buka alamat yang ditampilkan Artisan. Untuk pengembangan aset, `npm run dev` dapat digunakan pada terminal terpisah.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Email bawaan menggunakan `MAIL_MAILER=log`: tautan reset dicatat di `storage/logs/laravel.log`, bukan dikirim. Log dapat berisi tautan sensitif; jangan bagikan atau commit log tersebut. Transport email dapat diganti untuk lingkungan pengembangan yang sesuai.
 
-## Agentic Development
+## Pengujian
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Jalankan `php artisan test` untuk seluruh tes dan `vendor/bin/pint --test` untuk pemeriksaan format PHP. Konfigurasi PHPUnit memakai SQLite dalam memori, sehingga tes tidak menggunakan database MySQL pada `.env`. Pengujian integrasi terhadap MySQL, pemeriksaan responsif, dan penerimaan seluruh alur bisnis masih diperlukan.
 
-```bash
-composer require laravel/boost --dev
+## Keamanan dan batasan
 
-php artisan boost:install
-```
+Jangan menyimpan kredensial, data pribadi, file bukti privat, atau database produksi di repository. `APP_DEBUG=true` hanya untuk pengembangan lokal. Belum ada integrasi pembayaran atau kurir aktif, dan belum ada ekspor SQL demo atau data demo siap pakai. Jadwal worker, backup, HTTPS, hak akses, dan konfigurasi produksi harus disiapkan serta diverifikasi sebelum deployment.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# Status implementasi Kami Catering
-
-Proyek masih dalam tahap awal Foundation & Access. Registrasi pelanggan/merchant, login, logout, dan pembatasan dashboard berdasarkan peran telah mulai diimplementasikan. Profil, reset kata sandi, katalog, pesanan, langganan, dan keuangan belum tersedia. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) untuk status dan keterbatasan.
-
-Pengujian otomatis menggunakan SQLite dalam memori melalui `php artisan test`, terpisah dari database lokal yang dikonfigurasi di `.env`. Setelah memastikan database target benar, jalankan `php artisan migrate` untuk menerapkan migrasi; jangan gunakan `migrate:fresh` pada database yang berisi data yang ingin dipertahankan.
-
+Kebutuhan bisnis dan desain tersedia dalam `PRD.md` dan `designme.md` pada lingkungan pengembangan; kedua dokumen saat ini dikecualikan oleh `.gitignore`. Publikasi repository atau deployment dilakukan terpisah setelah aplikasi siap dan diminta oleh pemilik proyek.
