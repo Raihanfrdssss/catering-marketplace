@@ -9,6 +9,7 @@
         <a href="{{ route('merchant.packages.index') }}" @if(request()->routeIs('merchant.packages.*')) aria-current="page" @endif>Paket katering</a>
         <a href="{{ route('merchant.profile') }}" @if(request()->routeIs('merchant.profile')) aria-current="page" @endif>Profil merchant</a>
     @elseif(auth()->user()->role === 'admin')
+        <a href="{{ route('admin.categories') }}" @if(request()->routeIs('admin.categories*')) aria-current="page" @endif>Kategori makanan</a>
         <a href="{{ route('admin.business') }}" @if(request()->routeIs('admin.business')) aria-current="page" @endif>Verifikasi bisnis</a>
     @endif
 </nav>

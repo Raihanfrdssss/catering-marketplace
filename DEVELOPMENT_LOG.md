@@ -1,5 +1,11 @@
 # Catatan pengembangan
 
+## Katalog global — kategori
+
+- FR-CAT-006 sebagian: admin dapat membuat, mengubah, dan menonaktifkan kategori global; merchant tidak dapat membuat kategori.
+- Kode URL kategori unik dan divalidasi di server. Perubahan kategori dan audit disimpan dalam satu transaksi.
+- Pengaitan kategori ke kombinasi menu belum tersedia. Penonaktifan tidak menghapus rekaman kategori.
+
 ## Katalog merchant — paket
 
 - FR-CAT-001 sebagian: merchant dapat membuat, mengubah, menonaktifkan, dan mengarsipkan paket sendiri dengan harga integer IDR positif.

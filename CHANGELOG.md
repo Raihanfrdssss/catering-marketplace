@@ -2,6 +2,7 @@
 
 ## Belum dirilis
 
+- Menambahkan pengelolaan kategori makanan global khusus admin, validasi kode URL unik, penonaktifan kategori, dan riwayat perubahan.
 - Menambahkan pengelolaan paket katering merchant, pengarsipan tanpa penghapusan, dan riwayat perubahan katalog.
 - Menambahkan perubahan kata sandi merchant dengan pemeriksaan kata sandi saat ini.
 - Menambahkan tata letak dan navigasi portal berdasarkan peran untuk halaman yang telah tersedia.

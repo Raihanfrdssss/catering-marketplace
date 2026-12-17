@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BusinessDocumentController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\BusinessVerificationController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerAddressController;
 use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\MerchantProfileController;
@@ -43,6 +44,9 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->group(function
     Route::patch('/business-profile', [BusinessProfileController::class, 'update'])->name('customer.business-profile.update');
 });
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function (): void {
+    Route::get('/categories', [CategoryController::class, 'index'])->name('admin.categories');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('admin.categories.store');
+    Route::patch('/categories/{category}', [CategoryController::class, 'update'])->name('admin.categories.update');
     Route::get('/business-verifications', [BusinessVerificationController::class, 'adminIndex'])->name('admin.business');
     Route::post('/business-verifications/{application}/approve', [BusinessVerificationController::class, 'approve'])->name('admin.business.approve');
     Route::post('/business-verifications/{application}/reject', [BusinessVerificationController::class, 'reject'])->name('admin.business.reject');
