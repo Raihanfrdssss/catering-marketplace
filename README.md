@@ -4,9 +4,9 @@ Kami Catering adalah aplikasi marketplace katering berbasis Laravel yang sedang 
 
 ## Status pengembangan
 
-Aplikasi **belum siap digunakan sebagai marketplace**. Tahap Foundation & Access sedang berjalan. Saat ini tersedia registrasi pelanggan dan merchant, login, logout, reset kata sandi, pembatasan halaman ringkasan berdasarkan peran, serta pengelolaan profil dasar, kata sandi, dan satu alamat pelanggan individu. Dashboard masih sederhana dan belum menampilkan data operasional.
+Aplikasi **belum siap digunakan sebagai marketplace**. Tahap Foundation & Access sedang berjalan. Saat ini tersedia registrasi pelanggan dan merchant, login, logout, reset kata sandi, pembatasan halaman berdasarkan peran, profil dasar, alamat pelanggan, serta pengajuan dan keputusan verifikasi bisnis. Dashboard masih sederhana dan belum menampilkan data operasional.
 
-Alamat bisnis dan pemilihan alamat utama, profil merchant, verifikasi, katalog dan pencarian, pesanan, langganan, invoice, pembayaran, pengiriman, komplain, serta fungsi administrasi belum selesai. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) dan [CHANGELOG.md](CHANGELOG.md) untuk rincian kemajuan.
+Pemilihan alamat utama, pengelolaan profil bisnis setelah verifikasi, lampiran verifikasi, profil merchant, katalog dan pencarian, pesanan, langganan, invoice, pembayaran, pengiriman, komplain, serta fungsi administrasi lainnya belum selesai. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) dan [CHANGELOG.md](CHANGELOG.md) untuk rincian kemajuan.
 
 ## Teknologi dan prasyarat
 
@@ -23,6 +23,8 @@ Alamat bisnis dan pemilihan alamat utama, profil merchant, verifikasi, katalog d
 5. Jalankan `npm run build` dan `php artisan serve`, lalu buka alamat yang ditampilkan Artisan. Untuk pengembangan aset, `npm run dev` dapat digunakan pada terminal terpisah.
 
 Email bawaan menggunakan `MAIL_MAILER=log`: tautan reset dicatat di `storage/logs/laravel.log`, bukan dikirim. Log dapat berisi tautan sensitif; jangan bagikan atau commit log tersebut. Transport email dapat diganti untuk lingkungan pengembangan yang sesuai.
+
+Untuk membuat admin demo, isi `DEMO_ADMIN_NAME`, `DEMO_ADMIN_EMAIL`, dan `DEMO_ADMIN_PASSWORD` di `.env`, lalu jalankan `php artisan db:seed`. Kata sandi harus minimal 12 karakter. Seeder tidak mengubah akun yang sudah ada dan tidak membuat admin kedua; kosongkan kembali variabel kata sandi setelah akun dibuat. Jangan menaruh nilai kredensial dalam `.env.example` atau repository.
 
 ## Pengujian
 

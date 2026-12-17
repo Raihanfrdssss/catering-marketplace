@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CustomerAddressController;
 use App\Http\Controllers\CustomerProfileController;
 use App\Http\Controllers\PasswordResetController;
@@ -30,6 +31,13 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->group(function
     Route::post('/addresses', [CustomerAddressController::class, 'store'])->name('customer.addresses.store');
     Route::get('/addresses/{address}/edit', [CustomerAddressController::class, 'edit'])->name('customer.addresses.edit');
     Route::patch('/addresses/{address}', [CustomerAddressController::class, 'update'])->name('customer.addresses.update');
+    Route::get('/business-verification', [BusinessVerificationController::class, 'customerIndex'])->name('customer.business');
+    Route::post('/business-verification', [BusinessVerificationController::class, 'store'])->name('customer.business.store');
+});
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function (): void {
+    Route::get('/business-verifications', [BusinessVerificationController::class, 'adminIndex'])->name('admin.business');
+    Route::post('/business-verifications/{application}/approve', [BusinessVerificationController::class, 'approve'])->name('admin.business.approve');
+    Route::post('/business-verifications/{application}/reject', [BusinessVerificationController::class, 'reject'])->name('admin.business.reject');
 });
 foreach (['customer', 'merchant', 'admin'] as $role) {
     Route::get("/$role/dashboard", fn () => view('dashboard', ['role' => $role]))

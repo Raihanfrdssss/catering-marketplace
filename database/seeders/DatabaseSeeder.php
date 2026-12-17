@@ -15,11 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $email = config('kami.admin.email');
+        $password = config('kami.admin.password');
+        if (! is_string($email) || ! filter_var($email, FILTER_VALIDATE_EMAIL) || ! is_string($password) || strlen($password) < 12) {
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (User::where('role', 'admin')->exists() || User::where('email', $email)->exists()) {
+            return;
+        }
+
+        User::create(['name' => config('kami.admin.name'), 'email' => $email, 'password' => $password, 'role' => 'admin']);
     }
 }

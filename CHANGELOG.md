@@ -2,6 +2,7 @@
 
 ## Belum dirilis
 
+- Menambahkan pengajuan bisnis, keputusan admin, dan pembuatan admin demo melalui konfigurasi lokal.
 - Menambahkan alamat pengiriman pelanggan individu dengan validasi koordinat dan perlindungan kepemilikan.
 - Menambahkan profil dasar pelanggan individu dan perubahan kata sandi dengan verifikasi kata sandi lama.
 - Menambahkan pemulihan kata sandi berbasis token dengan respons generik dan pembatasan percobaan.

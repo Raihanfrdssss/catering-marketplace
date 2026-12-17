@@ -6,6 +6,7 @@
 - FR-AUTH-003: reset kata sandi melalui token Laravel, dengan verifikasi token tidak valid dan penggunaan ulang; email mengikuti transport yang dikonfigurasi.
 - FR-AUTH-005 dan FR-CUS-001 sebagian: profil individu dibuat saat registrasi; pelanggan dapat mengubah nama, email, telepon, dan kata sandi sendiri.
 - FR-CUS-001 sebagian: pelanggan individu dapat menambah dan mengubah satu alamat pengiriman, termasuk koordinat opsional; kepemilikan diperiksa melalui policy. Pemilihan alamat utama dan pengelolaan beberapa alamat bisnis belum tersedia.
+- FR-CUS-002/003 sebagian: pengajuan bisnis disimpan sebagai snapshot; admin dapat menyetujui atau menolak dengan alasan. Persetujuan mengaktifkan tipe bisnis dan beberapa alamat. Seeder admin memerlukan kredensial eksplisit, tanpa mengubah akun yang sudah ada. Lampiran dan pembaruan profil bisnis belum tersedia.
 - Pengujian menggunakan SQLite dalam memori; database MySQL pengguna tidak dimigrasi atau dihapus oleh pengerjaan ini.
-- Belum selesai: profil merchant, pengelolaan alamat bisnis, pendaftaran/verifikasi bisnis, administrasi akun, navigasi portal lengkap, seed admin aman, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
+- Belum selesai: profil merchant, pemilihan alamat utama, pembaruan profil bisnis, lampiran verifikasi, administrasi akun lainnya, navigasi portal lengkap, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
 - Langkah berikutnya: selesaikan kemampuan Foundation & Access serta pengujiannya sebelum Merchant & Discovery.

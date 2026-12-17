@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class CustomerProfile extends Model
 {
-    protected $fillable = ['telephone'];
+    protected $fillable = ['telephone', 'account_type'];
 }
