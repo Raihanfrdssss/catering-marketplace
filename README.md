@@ -6,7 +6,7 @@ Kami Catering adalah aplikasi marketplace katering berbasis Laravel yang sedang 
 
 Aplikasi **belum siap digunakan sebagai marketplace**. Tahap Foundation & Access sedang berjalan. Saat ini tersedia registrasi pelanggan dan merchant, login, logout, reset kata sandi, pembatasan halaman berdasarkan peran, profil dasar pelanggan dan merchant, alamat pelanggan, serta pengajuan dan keputusan verifikasi bisnis. Dashboard masih sederhana dan belum menampilkan data operasional.
 
-Lampiran verifikasi, persetujuan operasional merchant, katalog dan pencarian, pesanan, langganan, invoice, pembayaran, pengiriman, komplain, serta fungsi administrasi lainnya belum selesai. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) dan [CHANGELOG.md](CHANGELOG.md) untuk rincian kemajuan.
+Persetujuan operasional merchant, katalog dan pencarian, pesanan, langganan, invoice, pembayaran, pengiriman, komplain, serta fungsi administrasi lainnya belum selesai. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) dan [CHANGELOG.md](CHANGELOG.md) untuk rincian kemajuan.
 
 ## Teknologi dan prasyarat
 
@@ -25,6 +25,8 @@ Lampiran verifikasi, persetujuan operasional merchant, katalog dan pencarian, pe
 Email bawaan menggunakan `MAIL_MAILER=log`: tautan reset dicatat di `storage/logs/laravel.log`, bukan dikirim. Log dapat berisi tautan sensitif; jangan bagikan atau commit log tersebut. Transport email dapat diganti untuk lingkungan pengembangan yang sesuai.
 
 Untuk membuat admin demo, isi `DEMO_ADMIN_NAME`, `DEMO_ADMIN_EMAIL`, dan `DEMO_ADMIN_PASSWORD` di `.env`, lalu jalankan `php artisan db:seed`. Kata sandi harus minimal 12 karakter. Seeder tidak mengubah akun yang sudah ada dan tidak membuat admin kedua; kosongkan kembali variabel kata sandi setelah akun dibuat. Jangan menaruh nilai kredensial dalam `.env.example` atau repository.
+
+Dokumen pendukung pengajuan bisnis bersifat opsional dan disimpan di `storage/app/private/business-verification`, bukan di direktori publik. Hanya pemohon dan admin yang dapat mengunduhnya setelah masuk. Format dan batas ukuran dapat diatur di `config/kami.php`; lindungi direktori tersebut dalam proses backup dan jangan commit isinya.
 
 ## Pengujian
 

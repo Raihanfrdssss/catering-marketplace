@@ -6,9 +6,9 @@
 - FR-AUTH-003: reset kata sandi melalui token Laravel, dengan verifikasi token tidak valid dan penggunaan ulang; email mengikuti transport yang dikonfigurasi.
 - FR-AUTH-005 dan FR-CUS-001 sebagian: profil individu dibuat saat registrasi; pelanggan dapat mengubah nama, email, telepon, dan kata sandi sendiri.
 - FR-CUS-001 sebagian: pelanggan individu dapat menambah dan mengubah satu alamat pengiriman, termasuk koordinat opsional; kepemilikan diperiksa melalui policy.
-- FR-CUS-002/003 sebagian: pengajuan bisnis disimpan sebagai snapshot; admin dapat menyetujui atau menolak dengan alasan. Persetujuan mengaktifkan tipe bisnis dan beberapa alamat. Seeder admin memerlukan kredensial eksplisit, tanpa mengubah akun yang sudah ada. Lampiran belum tersedia.
+- FR-CUS-002/003 sebagian: pengajuan bisnis disimpan sebagai snapshot; admin dapat menyetujui atau menolak dengan alasan. Dokumen pendukung opsional disimpan privat dan dapat diakses pemohon/admin; format dan ukuran dikonfigurasi di `config/kami.php`. Persetujuan mengaktifkan tipe bisnis dan beberapa alamat. Seeder admin memerlukan kredensial eksplisit, tanpa mengubah akun yang sudah ada.
 - FR-CUS-004 sebagian: akun bisnis terverifikasi dapat mengubah profil organisasi dan memilih alamat utama. Perubahan profil tidak mengubah snapshot pengajuan.
 - FR-AUTH-002/FR-MER-002 sebagian: registrasi membuat profil onboarding merchant; merchant dapat menyimpan informasi lokasi dan minimum porsi. Persetujuan operasional dan pemeriksaan katalog belum tersedia.
 - Pengujian menggunakan SQLite dalam memori; database MySQL pengguna tidak dimigrasi atau dihapus oleh pengerjaan ini.
-- Belum selesai: lampiran verifikasi, persetujuan merchant, administrasi akun lainnya, navigasi portal lengkap, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
+- Belum selesai: persetujuan merchant, administrasi akun lainnya, navigasi portal lengkap, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
 - Langkah berikutnya: selesaikan kemampuan Foundation & Access serta pengujiannya sebelum Merchant & Discovery.

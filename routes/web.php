@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BusinessDocumentController;
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CustomerAddressController;
@@ -25,6 +26,7 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::get('/business-verifications/{application}/document', [BusinessDocumentController::class, 'show'])->middleware('auth')->name('business.document');
 Route::middleware(['auth', 'role:customer'])->prefix('customer')->group(function (): void {
     Route::get('/profile', [CustomerProfileController::class, 'edit'])->name('customer.profile');
     Route::patch('/profile', [CustomerProfileController::class, 'update'])->name('customer.profile.update');

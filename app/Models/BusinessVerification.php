@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BusinessVerification extends Model
 {
-    protected $fillable = ['user_id', 'submitted_data', 'status', 'reviewer_id', 'decision_reason', 'decided_at'];
+    protected $fillable = ['user_id', 'submitted_data', 'status', 'reviewer_id', 'decision_reason', 'decided_at', 'document_path'];
 
     protected function casts(): array
     {
