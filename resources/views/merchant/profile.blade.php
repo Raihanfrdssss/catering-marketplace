@@ -1,4 +1,4 @@
-@extends('layouts.auth')
+@extends('layouts.portal')
 @section('title', 'Profil merchant')
 @section('content')
 <p><a href="{{ route('merchant.dashboard') }}">Kembali ke ringkasan</a></p><h1>Profil merchant</h1>

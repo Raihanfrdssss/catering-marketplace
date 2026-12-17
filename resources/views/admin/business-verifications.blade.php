@@ -1,4 +1,4 @@
-@extends('layouts.auth')
+@extends('layouts.portal')
 @section('title', 'Verifikasi bisnis')
 @section('content')
 <p><a href="{{ route('admin.dashboard') }}">Kembali ke ringkasan</a></p><h1>Verifikasi bisnis</h1>

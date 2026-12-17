@@ -4,7 +4,7 @@ Kami Catering adalah aplikasi marketplace katering berbasis Laravel yang sedang 
 
 ## Status pengembangan
 
-Aplikasi **belum siap digunakan sebagai marketplace**. Tahap Foundation & Access sedang berjalan. Saat ini tersedia registrasi pelanggan dan merchant, login, logout, reset kata sandi, pembatasan halaman berdasarkan peran, profil dasar pelanggan dan merchant, alamat pelanggan, serta pengajuan dan keputusan verifikasi bisnis. Dashboard masih sederhana dan belum menampilkan data operasional.
+Aplikasi **belum siap digunakan sebagai marketplace**. Tahap Foundation & Access sedang berjalan. Saat ini tersedia registrasi pelanggan dan merchant, login, logout, reset kata sandi, navigasi dan pembatasan halaman berdasarkan peran, profil dasar pelanggan dan merchant, alamat pelanggan, serta pengajuan dan keputusan verifikasi bisnis. Dashboard masih sederhana dan belum menampilkan data operasional.
 
 Persetujuan operasional merchant, katalog dan pencarian, pesanan, langganan, invoice, pembayaran, pengiriman, komplain, serta fungsi administrasi lainnya belum selesai. Lihat [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) dan [CHANGELOG.md](CHANGELOG.md) untuk rincian kemajuan.
 

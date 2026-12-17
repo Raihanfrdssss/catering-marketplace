@@ -2,6 +2,7 @@
 
 ## Belum dirilis
 
+- Menambahkan tata letak dan navigasi portal berdasarkan peran untuk halaman yang telah tersedia.
 - Menambahkan unggahan dokumen opsional untuk verifikasi bisnis di penyimpanan privat, dengan pemeriksaan jenis, ukuran, dan hak akses.
 - Membuat profil onboarding merchant saat registrasi dan formulir pengubahan informasi operasional dasar.
 - Menambahkan pemilihan alamat utama dan pengubahan profil untuk akun bisnis terverifikasi.

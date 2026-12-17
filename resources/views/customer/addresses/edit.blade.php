@@ -1,4 +1,4 @@
-@extends('layouts.auth')
+@extends('layouts.portal')
 @section('title', 'Ubah alamat')
 @section('content')
 <p><a href="{{ route('customer.addresses.index') }}">Kembali ke alamat</a></p><h1>Ubah alamat</h1>

@@ -1,4 +1,4 @@
-@extends('layouts.auth')
+@extends('layouts.portal')
 @section('title', 'Pengajuan akun bisnis')
 @section('content')
 <p><a href="{{ route('customer.profile') }}">Kembali ke profil</a></p><h1>Pengajuan akun bisnis</h1>

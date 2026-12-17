@@ -9,6 +9,7 @@
 - FR-CUS-002/003 sebagian: pengajuan bisnis disimpan sebagai snapshot; admin dapat menyetujui atau menolak dengan alasan. Dokumen pendukung opsional disimpan privat dan dapat diakses pemohon/admin; format dan ukuran dikonfigurasi di `config/kami.php`. Persetujuan mengaktifkan tipe bisnis dan beberapa alamat. Seeder admin memerlukan kredensial eksplisit, tanpa mengubah akun yang sudah ada.
 - FR-CUS-004 sebagian: akun bisnis terverifikasi dapat mengubah profil organisasi dan memilih alamat utama. Perubahan profil tidak mengubah snapshot pengajuan.
 - FR-AUTH-002/FR-MER-002 sebagian: registrasi membuat profil onboarding merchant; merchant dapat menyimpan informasi lokasi dan minimum porsi. Persetujuan operasional dan pemeriksaan katalog belum tersedia.
+- Foundation UI: navigasi portal berdasarkan peran untuk fitur yang tersedia, termasuk menu seluler native; pemeriksaan visual pada lebar 360/768/1440 masih perlu dilakukan.
 - Pengujian menggunakan SQLite dalam memori; database MySQL pengguna tidak dimigrasi atau dihapus oleh pengerjaan ini.
-- Belum selesai: persetujuan merchant, administrasi akun lainnya, navigasi portal lengkap, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
+- Belum selesai: persetujuan merchant, administrasi akun lainnya, navigasi portal untuk modul yang belum tersedia, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
 - Langkah berikutnya: selesaikan kemampuan Foundation & Access serta pengujiannya sebelum Merchant & Discovery.
