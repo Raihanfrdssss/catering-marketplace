@@ -25,4 +25,13 @@ class CustomerAddressService
     {
         $address->update($data);
     }
+
+    public function setDefault(User $user, CustomerAddress $address): void
+    {
+        DB::transaction(function () use ($user, $address): void {
+            User::query()->lockForUpdate()->findOrFail($user->id);
+            $user->addresses()->where('is_default', true)->update(['is_default' => false]);
+            $user->addresses()->whereKey($address->id)->update(['is_default' => true]);
+        });
+    }
 }

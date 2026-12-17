@@ -38,4 +38,12 @@ class CustomerAddressController extends Controller
 
         return redirect()->route('customer.addresses.index')->with('status', 'Alamat berhasil diperbarui.');
     }
+
+    public function setDefault(Request $request, CustomerAddress $address, CustomerAddressService $service): RedirectResponse
+    {
+        Gate::authorize('update', $address);
+        $service->setDefault($request->user(), $address);
+
+        return redirect()->route('customer.addresses.index')->with('status', 'Alamat utama diperbarui.');
+    }
 }

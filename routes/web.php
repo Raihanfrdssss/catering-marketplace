@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CustomerAddressController;
 use App\Http\Controllers\CustomerProfileController;
@@ -31,8 +32,11 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->group(function
     Route::post('/addresses', [CustomerAddressController::class, 'store'])->name('customer.addresses.store');
     Route::get('/addresses/{address}/edit', [CustomerAddressController::class, 'edit'])->name('customer.addresses.edit');
     Route::patch('/addresses/{address}', [CustomerAddressController::class, 'update'])->name('customer.addresses.update');
+    Route::post('/addresses/{address}/default', [CustomerAddressController::class, 'setDefault'])->name('customer.addresses.default');
     Route::get('/business-verification', [BusinessVerificationController::class, 'customerIndex'])->name('customer.business');
     Route::post('/business-verification', [BusinessVerificationController::class, 'store'])->name('customer.business.store');
+    Route::get('/business-profile', [BusinessProfileController::class, 'edit'])->name('customer.business-profile');
+    Route::patch('/business-profile', [BusinessProfileController::class, 'update'])->name('customer.business-profile.update');
 });
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function (): void {
     Route::get('/business-verifications', [BusinessVerificationController::class, 'adminIndex'])->name('admin.business');

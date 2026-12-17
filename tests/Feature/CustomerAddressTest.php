@@ -47,4 +47,22 @@ class CustomerAddressTest extends TestCase
         $this->actingAs($user)->post('/customer/addresses', ['label' => 'Rumah', 'full_address' => 'Jalan Mawar', 'latitude' => -6.2])->assertSessionHasErrors('longitude');
         $this->assertDatabaseCount('customer_addresses', 0);
     }
+
+    public function test_business_customer_can_change_default_without_affecting_other_customers(): void
+    {
+        $user = User::factory()->create(['role' => 'customer']);
+        $user->customerProfile()->create(['account_type' => 'business']);
+        $other = User::factory()->create(['role' => 'customer']);
+        $this->actingAs($user)->post('/customer/addresses', ['label' => 'Satu', 'full_address' => 'Alamat satu']);
+        $this->actingAs($user)->post('/customer/addresses', ['label' => 'Dua', 'full_address' => 'Alamat dua']);
+        $this->actingAs($other)->post('/customer/addresses', ['label' => 'Lain', 'full_address' => 'Alamat lain']);
+        $first = $user->addresses()->where('label', 'Satu')->firstOrFail();
+        $second = $user->addresses()->where('label', 'Dua')->firstOrFail();
+        $otherAddress = $other->addresses()->firstOrFail();
+        $this->actingAs($user)->post('/customer/addresses/'.$otherAddress->id.'/default')->assertForbidden();
+        $this->actingAs($user)->post('/customer/addresses/'.$second->id.'/default')->assertRedirect('/customer/addresses');
+        $this->assertDatabaseHas('customer_addresses', ['id' => $first->id, 'is_default' => false]);
+        $this->assertDatabaseHas('customer_addresses', ['id' => $second->id, 'is_default' => true]);
+        $this->assertDatabaseHas('customer_addresses', ['id' => $otherAddress->id, 'is_default' => true]);
+    }
 }

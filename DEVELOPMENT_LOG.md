@@ -5,8 +5,9 @@
 - Awal FR-AUTH-001, FR-AUTH-003 dan FR-AUTH-004: registrasi pelanggan/merchant, login, logout, dan pembatasan halaman ringkasan per peran. Pendaftaran admin publik ditolak.
 - FR-AUTH-003: reset kata sandi melalui token Laravel, dengan verifikasi token tidak valid dan penggunaan ulang; email mengikuti transport yang dikonfigurasi.
 - FR-AUTH-005 dan FR-CUS-001 sebagian: profil individu dibuat saat registrasi; pelanggan dapat mengubah nama, email, telepon, dan kata sandi sendiri.
-- FR-CUS-001 sebagian: pelanggan individu dapat menambah dan mengubah satu alamat pengiriman, termasuk koordinat opsional; kepemilikan diperiksa melalui policy. Pemilihan alamat utama dan pengelolaan beberapa alamat bisnis belum tersedia.
-- FR-CUS-002/003 sebagian: pengajuan bisnis disimpan sebagai snapshot; admin dapat menyetujui atau menolak dengan alasan. Persetujuan mengaktifkan tipe bisnis dan beberapa alamat. Seeder admin memerlukan kredensial eksplisit, tanpa mengubah akun yang sudah ada. Lampiran dan pembaruan profil bisnis belum tersedia.
+- FR-CUS-001 sebagian: pelanggan individu dapat menambah dan mengubah satu alamat pengiriman, termasuk koordinat opsional; kepemilikan diperiksa melalui policy.
+- FR-CUS-002/003 sebagian: pengajuan bisnis disimpan sebagai snapshot; admin dapat menyetujui atau menolak dengan alasan. Persetujuan mengaktifkan tipe bisnis dan beberapa alamat. Seeder admin memerlukan kredensial eksplisit, tanpa mengubah akun yang sudah ada. Lampiran belum tersedia.
+- FR-CUS-004 sebagian: akun bisnis terverifikasi dapat mengubah profil organisasi dan memilih alamat utama. Perubahan profil tidak mengubah snapshot pengajuan.
 - Pengujian menggunakan SQLite dalam memori; database MySQL pengguna tidak dimigrasi atau dihapus oleh pengerjaan ini.
-- Belum selesai: profil merchant, pemilihan alamat utama, pembaruan profil bisnis, lampiran verifikasi, administrasi akun lainnya, navigasi portal lengkap, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
+- Belum selesai: profil merchant, lampiran verifikasi, administrasi akun lainnya, navigasi portal lengkap, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
 - Langkah berikutnya: selesaikan kemampuan Foundation & Access serta pengujiannya sebelum Merchant & Discovery.

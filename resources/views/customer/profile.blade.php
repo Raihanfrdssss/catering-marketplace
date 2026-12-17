@@ -6,6 +6,7 @@
 <p><a href="{{ route('customer.addresses.index') }}">Kelola alamat pengiriman</a></p>
 <p>Jenis akun: {{ $user->customerProfile?->account_type === 'business' ? 'Bisnis' : 'Individu' }}</p>
 <p><a href="{{ route('customer.business') }}">Pengajuan akun bisnis</a></p>
+@if ($user->customerProfile?->account_type === 'business')<p><a href="{{ route('customer.business-profile') }}">Ubah profil bisnis</a></p>@endif
 @if (session('status'))<p role="status">{{ session('status') }}</p>@endif
 @if ($errors->any())<div class="error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 <form method="POST" action="{{ route('customer.profile.update') }}">@csrf @method('PATCH')
