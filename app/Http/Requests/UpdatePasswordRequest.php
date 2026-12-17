@@ -9,7 +9,7 @@ class UpdatePasswordRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->role === 'customer';
+        return in_array($this->user()?->role, ['customer', 'merchant'], true);
     }
 
     public function rules(): array

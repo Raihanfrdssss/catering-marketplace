@@ -10,6 +10,7 @@
 - FR-CUS-004 sebagian: akun bisnis terverifikasi dapat mengubah profil organisasi dan memilih alamat utama. Perubahan profil tidak mengubah snapshot pengajuan.
 - FR-AUTH-002/FR-MER-002 sebagian: registrasi membuat profil onboarding merchant; merchant dapat menyimpan informasi lokasi dan minimum porsi. Persetujuan operasional dan pemeriksaan katalog belum tersedia.
 - Foundation UI: navigasi portal berdasarkan peran untuk fitur yang tersedia, termasuk menu seluler native; pemeriksaan visual pada lebar 360/768/1440 masih perlu dilakukan.
+- FR-AUTH-005 sebagian: merchant dapat mengganti kata sandi setelah memverifikasi kata sandi saat ini.
 - Pengujian menggunakan SQLite dalam memori; database MySQL pengguna tidak dimigrasi atau dihapus oleh pengerjaan ini.
 - Belum selesai: persetujuan merchant, administrasi akun lainnya, navigasi portal untuk modul yang belum tersedia, serta pengujian akses tingkat rekaman lainnya. Dashboard saat ini hanya menampilkan identitas akun; bukan dashboard operasional.
 - Langkah berikutnya: selesaikan kemampuan Foundation & Access serta pengujiannya sebelum Merchant & Discovery.

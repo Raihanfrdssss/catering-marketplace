@@ -49,6 +49,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function (): v
 Route::middleware(['auth', 'role:merchant'])->prefix('merchant')->group(function (): void {
     Route::get('/profile', [MerchantProfileController::class, 'edit'])->name('merchant.profile');
     Route::patch('/profile', [MerchantProfileController::class, 'update'])->name('merchant.profile.update');
+    Route::put('/password', [MerchantProfileController::class, 'password'])->name('merchant.password.update');
 });
 foreach (['customer', 'merchant', 'admin'] as $role) {
     Route::get("/$role/dashboard", fn () => view('dashboard', ['role' => $role]))

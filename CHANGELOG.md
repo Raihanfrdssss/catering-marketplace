@@ -2,6 +2,7 @@
 
 ## Belum dirilis
 
+- Menambahkan perubahan kata sandi merchant dengan pemeriksaan kata sandi saat ini.
 - Menambahkan tata letak dan navigasi portal berdasarkan peran untuk halaman yang telah tersedia.
 - Menambahkan unggahan dokumen opsional untuk verifikasi bisnis di penyimpanan privat, dengan pemeriksaan jenis, ukuran, dan hak akses.
 - Membuat profil onboarding merchant saat registrasi dan formulir pengubahan informasi operasional dasar.
