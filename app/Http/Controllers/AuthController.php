@@ -29,6 +29,8 @@ class AuthController extends Controller
             $user = User::create($request->validated());
             if ($user->role === 'customer') {
                 $user->customerProfile()->create();
+            } elseif ($user->role === 'merchant') {
+                $user->merchantProfile()->create();
             }
 
             return $user;

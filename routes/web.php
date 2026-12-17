@@ -5,6 +5,7 @@ use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\BusinessVerificationController;
 use App\Http\Controllers\CustomerAddressController;
 use App\Http\Controllers\CustomerProfileController;
+use App\Http\Controllers\MerchantProfileController;
 use App\Http\Controllers\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +43,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function (): v
     Route::get('/business-verifications', [BusinessVerificationController::class, 'adminIndex'])->name('admin.business');
     Route::post('/business-verifications/{application}/approve', [BusinessVerificationController::class, 'approve'])->name('admin.business.approve');
     Route::post('/business-verifications/{application}/reject', [BusinessVerificationController::class, 'reject'])->name('admin.business.reject');
+});
+Route::middleware(['auth', 'role:merchant'])->prefix('merchant')->group(function (): void {
+    Route::get('/profile', [MerchantProfileController::class, 'edit'])->name('merchant.profile');
+    Route::patch('/profile', [MerchantProfileController::class, 'update'])->name('merchant.profile.update');
 });
 foreach (['customer', 'merchant', 'admin'] as $role) {
     Route::get("/$role/dashboard", fn () => view('dashboard', ['role' => $role]))

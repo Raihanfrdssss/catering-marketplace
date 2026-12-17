@@ -21,6 +21,8 @@ class AuthenticationTest extends TestCase
             $this->assertDatabaseHas('users', ['email' => "$role@example.test", 'role' => $role]);
             if ($role === 'customer') {
                 $this->assertDatabaseHas('customer_profiles', ['user_id' => auth()->id(), 'account_type' => 'individual']);
+            } else {
+                $this->assertDatabaseHas('merchant_profiles', ['user_id' => auth()->id(), 'operational_review_status' => 'onboarding']);
             }
             auth()->logout();
         }

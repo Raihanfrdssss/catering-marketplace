@@ -34,6 +34,11 @@ class User extends Authenticatable
         return $this->hasOne(BusinessProfile::class);
     }
 
+    public function merchantProfile(): HasOne
+    {
+        return $this->hasOne(MerchantProfile::class);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

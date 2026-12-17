@@ -2,6 +2,7 @@
 
 ## Belum dirilis
 
+- Membuat profil onboarding merchant saat registrasi dan formulir pengubahan informasi operasional dasar.
 - Menambahkan pemilihan alamat utama dan pengubahan profil untuk akun bisnis terverifikasi.
 - Menambahkan pengajuan bisnis, keputusan admin, dan pembuatan admin demo melalui konfigurasi lokal.
 - Menambahkan alamat pengiriman pelanggan individu dengan validasi koordinat dan perlindungan kepemilikan.
